@@ -50,3 +50,8 @@ tools/hangul
 */*.o
 */.deps
 */.libs
+
+# build artifacts
+*~
+po/*.gmo
+test-driver
