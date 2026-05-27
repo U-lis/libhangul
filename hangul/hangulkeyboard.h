@@ -1718,3 +1718,226 @@ static const HangulCombinationItem hangul_combination_table_ahn[] = {
   { 0x11c211bd, 0x11be }, /* jongseong hieuh        + cieuc  = chieuch       */
   { 0x11ce11c2, 0x11b4 }, /* jongseong rieul-tikeut + hieuh  = rieul-thieuth */
 };
+
+
+/* === 3beol port: 3moa-semoe-2018 (세모이 2018) tables === */
+
+static const ucschar hangul_keyboard_table_3moa_semoe_2018[] = {// 신세기 모아치기 2018 (세모이 : Semo-e)
+    0x0000,     /* 0x00 null                                         */
+    0x0000,     /* 0x01 start of heading                             */
+    0x0000,     /* 0x02 start of text                                */
+    0x0000,     /* 0x03 end of text                                  */
+    0x0000,     /* 0x04 end of transmission                          */
+    0x0000,     /* 0x05 enquiry                                      */
+    0x0000,     /* 0x06 acknowledge                                  */
+    0x0000,     /* 0x07 bell                                         */
+    0x0000,     /* 0x08 backspace                                    */
+    0x0000,     /* 0x09 character tabulation                         */
+    0x0000,     /* 0x0A line feed (lf)                               */
+    0x0000,     /* 0x0B line tabulation                              */
+    0x0000,     /* 0x0C form feed (ff)                               */
+    0x0000,     /* 0x0D carriage return (cr)                         */
+    0x0000,     /* 0x0E shift out                                    */
+    0x0000,     /* 0x0F shift in                                     */
+    0x0000,     /* 0x10 data link escape                             */
+    0x0000,     /* 0x11 device control one                           */
+    0x0000,     /* 0x12 device control two                           */
+    0x0000,     /* 0x13 device control three                         */
+    0x0000,     /* 0x14 device control four                          */
+    0x0000,     /* 0x15 negative acknowledge                         */
+    0x0000,     /* 0x16 synchronous idle                             */
+    0x0000,     /* 0x17 end of transmission block                    */
+    0x0000,     /* 0x18 cancel                                       */
+    0x0000,     /* 0x19 end of medium                                */
+    0x0000,     /* 0x1A substitute                                   */
+    0x0000,     /* 0x1B escape                                       */
+    0x0000,     /* 0x1C information separator four                   */
+    0x0000,     /* 0x1D information separator three                  */
+    0x0000,     /* 0x1E information separator two                    */
+    0x0000,     /* 0x1F information separator one                    */
+    0x0000,     /* 0x20 space                                        */
+    0x0021, /* 0x21 exclam: exclamation mark */
+    0x0022, /* 0x22 quotedbl: quotatioin mark */
+    0x0023, /* 0x23 numbersign: number sign */
+    0x0024, /* 0x24 dollar: dollar sign */
+    0x0025, /* 0x25 percent: percent sign */
+    0x0026, /* 0x26 ampersand: ampersand */
+    0x0027, /* 0x27 apostrophe: apostrophe */
+    0x0028, /* 0x28 parenleft: left parenthesis */
+    0x0029, /* 0x29 parenright: right parenthesis */
+    0x002A, /* 0x2A asterisk: asterisk */
+    0x002B, /* 0x2B plus: plus sign */
+    0x002C, /* 0x2C comma: comma */
+    0x002D, /* 0x2D minus: minus sign */
+    0x1169, /* 0x2E period: jungseong o */
+    0x002F, /* 0x2F slash: slash */
+    0x0030, /* 0x30 0: 0 */
+    0x0031, /* 0x31 1: 1 */
+    0x0032, /* 0x32 2: 2 */
+    0x0033, /* 0x33 3: 3 */
+    0x0034, /* 0x34 4: 4 */
+    0x0035, /* 0x35 5: 5 */
+    0x0036, /* 0x36 6: 6 */
+    0x0037, /* 0x37 7: 7 */
+    0x0038, /* 0x38 8: 8 */
+    0x0039, /* 0x39 9: 9 */
+    0x003A, /* 0x3A colon: colon */
+    0x11BB, /* 0x3B semicolon: jongseong ssangsieus */
+    0x003C, /* 0x3C less: less-than sign */
+    0x003D, /* 0x3D equal: euals sign */
+    0x003E, /* 0x3E greater: greater-than sign */
+    0x003F, /* 0x3F question: question mark */
+    0x0040, /* 0x40 at: commertial at */
+    0x2190, /* 0x41 A: ← leftwards arrow */
+    0x00B0, /* 0x42 B: ° */
+    0x300C, /* 0x43 C: 「 left corner bracket */
+    0x2192, /* 0x44 D: → rightwards arrow */
+    0x2661, /* 0x45 E: ♡ white heart suit */
+    0x25B3, /* 0x46 F: △ white up-pointing triangle */
+    0x25BD, /* 0x47 G: ▽ white down-pointing triangle */
+    0x25A1, /* 0x48 H: □ white square */
+    0x3008, /* 0x49 I: 〈 */
+    0x0000, /* 0x4A J: */
+    0x203B, /* 0x4B K: ※ reference mark */
+    0x00B7, /* 0x4C L: · */
+    0x2026, /* 0x4D M: … */
+    0x2015, /* 0x4E N: ― */
+    0x3009, /* 0x4F O: 〉 */
+    0x003B, /* 0x50 P: semicolon */
+    0x2194, /* 0x51 Q: ↔ left right arrow */
+    0x2606, /* 0x52 R: ☆ white star */ 
+    0x2193, /* 0x53 S: ↓ */
+    0x25CE, /* 0x54 T: ◎ bullseye */
+    0x25CB, /* 0x55 U: ○ */
+    0x300D, /* 0x56 V: 」 right corner bracket */
+    0x2191, /* 0x57 W: ↑ */
+    0x300F, /* 0x58 X: 』 */
+    0x00D7, /* 0x59 Y: × */
+    0x300E, /* 0x5A Z: 『 */
+    0x005B, /* 0x5B bracketleft: left bracket */
+    0x005C, /* 0x5C backslash: backslash */
+    0x005D, /* 0x5D bracketright: right bracket */
+    0x005E, /* 0x5E asciicircum: circumflex accent */
+    0x005F, /* 0x5F underscore: underscore */
+    0x0060, /* 0x60 quoteleft: grave accent */
+    0x11BC, /* 0x61 a: jongseong ieung */
+    0x116E, /* 0x62 b: jungseong u */
+    0x1166, /* 0x63 c: jungseong e */
+    0x1175, /* 0x64 d: jungseong i */
+    0x11AF, /* 0x65 e: jongseong lieul */
+    0x1161, /* 0x66 f: jungseong a */
+    0x1173, /* 0x67 g: jungseong eu */
+    0x1112, /* 0x68 h: choseong hieuh */
+    0x1103, /* 0x69 i: choseong dieud */
+    0x110B, /* 0x6A j: choseong ieung */
+    0x1100, /* 0x6B k: choseong gieug */
+    0x110C, /* 0x6C l: choseong jieuj */
+    0x1105, /* 0x6D m: choseong lieul */
+    0x1109, /* 0x6E n: choseong sieus */
+    0x1107, /* 0x6F o: choseong pieup */
+    0x002E, /* 0x70 p: period u */
+    0x11BA, /* 0x71 q: jongseong sieus */
+    0x1165, /* 0x72 r: jungseong eo */
+    0x11AB, /* 0x73 s: jongseong nieun */
+    0x1167, /* 0x74 t: jungseong yeo */
+    0x1102, /* 0x75 u: choseong nieun */
+    0x1169, /* 0x76 v: jungseong o */
+    0x11B8, /* 0x77 w: jongseong pieup */
+    0x11A8, /* 0x78 x: jongseong gieug */
+    0x1106, /* 0x79 y: choseong mieum */
+    0x11B7, /* 0x7A z: jongseong mieum */
+    0x007B, /* 0x7B braceleft: left brace */
+    0x007C, /* 0x7C bar: vertical line(bar) */
+    0x007D, /* 0x7D braceright: right brace */
+    0x007E /* 0x7E asciitilde: tilde */
+};
+
+static const HangulCombinationItem hangul_combination_table_3moa_semoe_2018[] = {
+  { 0x1100110B,  0x1101 },  /* choseong ieung + gieug = ssanggieug */
+  { 0x11001112,  0x110F },  /* choseong hieuh + gieug = kieuk */
+  { 0x1103110B,  0x1104 },  /* choseong ieung + dieud = ssangdieud */
+  { 0x11031112,  0x1110 },  /* choseong hieuh + dieud = tieut */
+  { 0x1107110B,  0x1108 },  /* choseong ieung + bieub = ssangbieub */
+  { 0x11071112,  0x1111 },  /* choseong hieuh + bieub = pieup */
+  { 0x1109110B,  0x110A },  /* choseong ieung + sieus = ssangsieus */
+  { 0x110B110C,  0x110D },  /* choseong ieung + jieuj = ssangjieuj */
+  { 0x110C1112,  0x110E },  /* choseong hieuh + jieuj = chieuch */
+
+  { 0x11611165,  0x116D },  /* jungseong a   + eo  = yo */
+  { 0x11611169,  0x116A },  /* jungseong o   + a   = wa */
+  { 0x1161116C,  0x116B },  /* jungseong (o) + a + (i) = wae */
+  { 0x11611175,  0x1162 },  /* jungseong a   + i   = ae */
+  { 0x11621169,  0x116B },  /* jungseong o + (a + i ) = wae */
+  { 0x11651169,  0x116F },  /* jungseong o   + eo  = wo */
+  { 0x1165116E,  0x116F },  /* jungseong u   + eo  = weo */
+  { 0x11661169,  0x1168 },  /* jungseong o   + e   = ye */
+  { 0x1166116E,  0x1170 },  /* jungseong u   + e   = we */
+  { 0x11661175,  0x1171 },  /* jungseong e   + i   = wi */
+  { 0x11671169,  0x1164 },  /* jungseong o   + yeo = yae */
+  { 0x11691169,  0x116D },  /* jungseong o   + o   = yo */
+  { 0x1169116E,  0x1172 },  /* jungseong o   + u   = yu */
+  { 0x11691173,  0x1163 },  /* jungseong o   + eu  = ya */
+  { 0x11691175,  0x116C },  /* jungseong o   + i   = oe */
+  { 0x116A1175,  0x116B },  /* jungseong wa  + i   = wae */
+    //[ 0x116A1175,  0x116B },  /* jungseong (o + a) + i = wae */
+  { 0x116E1175,  0x1171 },  /* jungseong u   + i   = wi */
+  { 0x116F1175,  0x1170 },  /* jungseong weo + i   = we */
+  { 0x11731175,  0x1174 },  /* jungseong eu  + i   = eui */
+
+  { 0x11A811AE,  0x11AA },  /* jongseong gieug + (mieum + ssangsieus) = gieug-sieus */
+  { 0x11A811AF,  0x11B0 },  /* jongseong lieul + gieug = lieul-gieug */
+  { 0x11A811B7,  0x11B0 },  /* jongseong mieum + gieug = lieul-gieug */
+  { 0x11A811BA,  0x11AA },  /* jongseong gieug + sieus = gieug-sieus */
+  { 0x11A811BB,  0x11BF },  /* jongseong ssangsieus + gieug = kieuk */
+  { 0x11A811BC,  0x11A9 },  /* jongseong ieung + gieug = ssangegieug */
+  { 0x11A811C2,  0x11BF },  /* jongseong hieuh + gieug = kieuk */
+  { 0x11AB11AB,  0x11AD },  /* jongseong nieun + nieun = nieun-hieuh */
+  { 0x11AB11AF,  0x11AC },  /* jongseong nieun + lieul = nieun-jieuj */
+  { 0x11AB11B7,  0x11C0 },  /* jongseong nieun + mieum = tieut */
+  { 0x11AB11BB,  0x11C2 },  /* jongseong ssangsieus + nieun = hieuh */
+  { 0x11AB11BC,  0x11AD },  /* jongseong ieung + nieun = nieun-hieuh */
+  { 0x11AB11C2,  0x11AD },  /* jongseong nieun + hieuh = nieun-hieuh */
+  { 0x11AE11C2,  0x11C0 },  /* jongseong hieuh + dieud = tieut */
+  { 0x11AF11B7,  0x11B1 },  /* jongseong lieul + mieum = lieul-mieum */
+  { 0x11AF11B8,  0x11B2 },  /* jongseong lieul + bieub = lieul-bieub */
+  { 0x11AF11BA,  0x11B3 },  /* jongseong lieul + sieus = lieul-sieus */
+  { 0x11AF11BB,  0x11BD },  /* jongseong ssangsieus + lieul = jieuj */
+  { 0x11AF11BC,  0x11A8 },  /* jongseong lieul + ieung = gieug */
+  { 0x11AF11BE,  0x11A9 },  /* jongseong lieul + (sieus + ssangsieus) = ssangegieug */
+  { 0x11AF11C1,  0x11C0 },  /* jongseong lieul + (bieub + ssangsieus) = tieut */
+  { 0x11B011BB,  0x11AA },  /* jongseong (gieug + mieum) + ssangsieus = gieug-sieus */
+  { 0x11B11BC7,  0x11B4 },  /* jongseong ieung + mieum = lieul-tikeut */
+  { 0x11B211BB,  0x11C0 },  /* jongseong (lieul + bieub) + ssangsieus = tieut */
+  { 0x11B311BB,  0x11A9 },  /* jongseong (lieul + sieus) + ssangsieus = ssangegieug */
+  { 0x11B711BB,  0x11AE },  /* jongseong ssangsieus + mieum = dieud */
+  { 0x11B711BF,  0x11AA },  /* jongseong (gieug) + mieum + (ssangsieus) = gieug-sieus */
+  { 0x11B811BA,  0x11B9 },  /* jongseong bieub + sieus = bieub-sieus */
+  { 0x11B811BB,  0x11C1 },  /* jongseong ssangsieus + bieub = pieup */
+  { 0x11B811BC,  0x11B5 },  /* jongseong ieung + bieub = lieul-pieup */
+  { 0x11B811BD,  0x11C0 },  /* jongseong (lieul) + bieub + (ssangsieus) = tieut */
+  { 0x11B811BE,  0x11B1 },  /* jongseong bieub + (sieus + ssangsieus) = lieul-mieum */
+  { 0x11B811C2,  0x11C1 },  /* jongseong hieuh + bieub = pieup */
+  { 0x11B911BB,  0x11B1 },  /* jongseong (bieub + sieus) + ssangsieus = lieul-mieum */
+  { 0x11BA11BB,  0x11BE },  /* jongseong ssangsieus + sieus = chieuch */
+  { 0x11BA11BC,  0x11BB },  /* jongseong ieung + sieus = ssangsieus */
+  { 0x11BA11BD,  0x11A9 },  /* jongseong (lieul) + sieus + (ssangsieus) = ssangegieug */
+  { 0x11BA11C1,  0x11B1 },  /* jongseong (bieub) + sieus + (ssangsieus) = lieul-mieum */
+  { 0x11BB11BC,  0x11B6 },  /* jongseong ssangsieus + ieung = lieul-hieuh */
+};
+
+static const HangulCombinationItem hangul_galmadeuli_table_3moa_semoe_2018[] = {
+  { 0x1165, 0x116f},     /*ㅓ*/     /* <ㅝ> */
+  { 0x1166, 0x1168},     /*ㅔ*/     /* <ㅖ>*/
+  { 0x1167, 0x1164},     /*ㅕ*/     /* <ㅒ> */
+  { 0x1169, 0x116d},     /*ㅗ*/     /* <ㅛ> */
+  { 0x116e, 0x1172},     /*ㅜ*/     /* <ㅠ> */
+  { 0x1173, 0x1163},     /*ㅡ*/     /* <ㅑ> */
+
+  { 0x11a8, 0x11bf},  /* jongseong kiyeok (ㄱ) -> (ㅋ) */
+  { 0x11ab, 0x11c2},  /* jongseong nieun (ㄴ) -> (ㅎ) */
+  { 0x11af, 0x11bd},  /* jongseong rieul (ㄹ) -> (ㅈ) */
+  { 0x11b7, 0x11ae},  /* jongseong mieum  (ㅁ) -> (ㄷ) */
+  { 0x11b8, 0x11c1},  /* jongseong pieup  (ㅂ) -> (ㅍ) */
+  { 0x11ba, 0x11be},  /* jongseong sios (ㅅ) -> (ㅊ) */
+  { 0x11bc, 0x11b6},  /* jongseong ieung (ㅇ) -> (ㅀ) */
+};

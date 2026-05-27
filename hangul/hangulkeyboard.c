@@ -92,6 +92,17 @@ struct _HangulKeyboard {
 
     int type;
     bool is_static;
+
+    /* 3beol port: 세벌식 갈마들이/확장 배열 부가 정보 */
+    ucschar replace_it; /* 바꿔 놓기 : 세벌식의 ] -> 아래아 */
+    /* [확장배열씀, 갈마들이됨, 입력순서안따짐, 왼/오른ㅗㅜ구분, 확장겹받침허용안함] */
+    bool flag[5];
+    /* [모음글쇠, 확장기호글쇠, 확장한글글쇠] */
+    char* addon_key[4];
+    /* [모음값, 확장기호값, 확장한글값, 확장단계기호값] */
+    ucschar* addon_value[4];
+    /* [기호확장함수, 한글확장함수] */
+    ucschar (*addon_func[2])(int, int, int);
 };
 
 typedef struct _HangulKeyboardList {
@@ -101,6 +112,18 @@ typedef struct _HangulKeyboardList {
 } HangulKeyboardList;
 
 #include "hangulkeyboard.h"
+
+/* === 3beol port: 세모이 2018 자판 부가 정보 === */
+/* 겹홀소리 ㅗ, ㅜ 글쇠 (신세기 계열 2018) */
+static const char sebeol_3moa_semoe_2018_moeum_key[] = {'.', 'b', 0x00};
+/* 확장 기호 글쇠. 첫 글자 '2'는 "준비글쇠를 쓰는 배열"을 뜻한다. */
+static const char sebeol_3moa_symbol_key[] = {'2', 'J', 'K', 'L', ':', 0x00};
+/* 겹홀소리 ㅗ, ㅜ, ㅡ 값 */
+static const ucschar sebeol_3_moeum_value[] = {0x1169, 0x116e, 0x1173, 0x0000};
+/* 확장 기호 준비 첫소리 ㅇ [j] */
+static const ucschar sebeol_3_symbol_value[] = {0x110b, 0x0000};
+/* 세벌식 확장단계 표시 : ®, ①, ②, ③, ④, ⑤ */
+static const ucschar sebeol_3_ext_step[] = {0x00AE, 0x2460, 0x2461, 0x2462, 0x2463, 0x2464, 0x0000};
 
 static const HangulCombination hangul_combination_default = {
     countof(hangul_combination_table_default),
@@ -127,6 +150,21 @@ static const HangulCombination hangul_combination_ahn = {
     countof(hangul_combination_table_ahn),
     countof(hangul_combination_table_ahn),
     (HangulCombinationItem*)hangul_combination_table_ahn,
+    true
+};
+
+/* === 3beol port: 세모이 2018 조합 / 갈마들이 조합 === */
+static const HangulCombination hangul_combination_3moa_semoe_2018 = {
+    countof(hangul_combination_table_3moa_semoe_2018),
+    countof(hangul_combination_table_3moa_semoe_2018),
+    (HangulCombinationItem*)hangul_combination_table_3moa_semoe_2018,
+    true
+};
+
+static const HangulCombination hangul_galmadeuli_3moa_semoe_2018 = {
+    countof(hangul_galmadeuli_table_3moa_semoe_2018),
+    countof(hangul_galmadeuli_table_3moa_semoe_2018),
+    (HangulCombinationItem*)hangul_galmadeuli_table_3moa_semoe_2018,
     true
 };
 
@@ -211,6 +249,39 @@ static const HangulKeyboard hangul_keyboard_ahn = {
     true
 };
 
+/* === 3beol port: 세모이 2018 (Sebeolsik Semoe 2018) ===
+ *
+ * 조합표 칸 배치는 3beol/master 원본과 똑같이 둔다.
+ *   combination[0] = 기본조합 (HANGUL_COMBINATION_DEFAULT)
+ *   combination[1] = 갈마들이 조합표 (3beol 원본 배치 그대로)
+ *   combination[2] = HANGUL_COMBINATION_GALMADEULI 칸 (= NULL)
+ *
+ * 주의: 세모이 2018 은 갈마들이 조합을 받침/홀소리 입력 도중 일반 글쇠에
+ * 자동 적용하면 안 된다. hangul_ic_combine 의 first==0 경로는
+ * HANGUL_COMBINATION_GALMADEULI(=2) 칸을 보는데, 이 칸을 NULL 로 두어야
+ * 일반 받침/홀소리 입력 때 갈마들이가 끼어들지 않는다(3beol 동작 그대로).
+ * 갈마들이표를 [2] 칸으로 옮기면 ㄹㅕㄱ→렼, ㅁㅕㄴ→몋 처럼 받침이 갈마들이
+ * 글자로 잘못 바뀐다. (3beol/master 빌드로 직접 확인함)
+ *
+ * flag = {확장배열=true, 갈마들이=false, 입력순서안따짐=true,
+ *         왼/오른ㅗㅜ구분=false, 확장겹받침허용안함=false}
+ */
+static const HangulKeyboard hangul_keyboard_3moa_semoe_2018 = {
+    (char*)"3moa-semoe-2018",
+    (char*)N_("Sebeolsik Semoe 2018"),
+    { (ucschar*)hangul_keyboard_table_3moa_semoe_2018, NULL, NULL, NULL },
+    { (HangulCombination*)&hangul_combination_3moa_semoe_2018,
+      (HangulCombination*)&hangul_galmadeuli_3moa_semoe_2018,
+      NULL, NULL },
+    HANGUL_KEYBOARD_TYPE_JASO,
+    true,
+    0x0000,
+    { true, false, true, false, false },
+    { (char*)sebeol_3moa_semoe_2018_moeum_key, (char*)sebeol_3moa_symbol_key, NULL, NULL },
+    { (ucschar*)sebeol_3_moeum_value, (ucschar*)sebeol_3_symbol_value, NULL, (ucschar*)sebeol_3_ext_step },
+    { (ucschar(*)(int, int, int))&hangul_ascii_to_symbol_semoe, NULL }
+};
+
 static const HangulKeyboard* hangul_builtin_keyboards[] = {
     &hangul_keyboard_2,
     &hangul_keyboard_2y,
@@ -221,8 +292,29 @@ static const HangulKeyboard* hangul_builtin_keyboards[] = {
     &hangul_keyboard_32,
     &hangul_keyboard_romaja,
     &hangul_keyboard_ahn,
+    &hangul_keyboard_3moa_semoe_2018,
 };
 static const unsigned int hangul_builtin_keyboard_count = countof(hangul_builtin_keyboards);
+
+/* 3beol: setup GUI(ibus-setup-hangul)가 "더 보기" 없이 기본으로 보여줄
+ * 자판 id 목록. 3beol/master 의 keys[] 를 그대로 옮긴 것이다.
+ * libhangul_get_init_keyboard_ids() 가 이 배열을 그대로 돌려주고,
+ * libhangul_get_init_keyboard_ids_length() 가 NULL 을 뺀 항목 수를 돌려준다.
+ *
+ * 주의: 이 목록은 0.2 의 실제 등록 자판 id 와는 일부만 일치한다.
+ * 이 포팅본의 builtin id 는 "2", "2y", "39", "3f", "3s", "3y", "32", "ro",
+ * "ahn", "3moa-semoe-2018" 이므로, 아래 목록 중 실제로 기본 노출되는 것은
+ * "2" 와 "3moa-semoe-2018" 뿐이다. 나머지(2noshift, 3-90 ...)는 등록 자판과
+ * 매칭되지 않아 무시되며(해롭지 않음), 그 자판들은 "더 보기" 쪽으로 들어간다. */
+#ifndef INIT_IDS_LENGTH
+#define INIT_IDS_LENGTH 9
+#endif
+static const char *hangul_init_keyboard_ids[INIT_IDS_LENGTH] =
+            { "2", "2noshift",
+                "3-90", "3-91", "3-p3",
+                "3moa-semoe-2018",
+                "3shin-2003", "3shin-p2",
+                NULL };
 
 static HangulKeyboardList hangul_keyboards = { 0, 0, NULL };
 
@@ -411,6 +503,24 @@ hangul_keyboard_new()
     keyboard->type = HANGUL_KEYBOARD_TYPE_JAMO;
     keyboard->is_static = false;
 
+    /* 3beol port */
+    keyboard->replace_it = 0;
+    keyboard->flag[0] = false;
+    keyboard->flag[1] = false;
+    keyboard->flag[2] = false;
+    keyboard->flag[3] = false;
+    keyboard->flag[4] = false;
+    keyboard->addon_key[0] = NULL;
+    keyboard->addon_key[1] = NULL;
+    keyboard->addon_key[2] = NULL;
+    keyboard->addon_key[3] = NULL;
+    keyboard->addon_value[0] = NULL;
+    keyboard->addon_value[1] = NULL;
+    keyboard->addon_value[2] = NULL;
+    keyboard->addon_value[3] = NULL;
+    keyboard->addon_func[0] = NULL;
+    keyboard->addon_func[1] = NULL;
+
     return keyboard;
 }
 
@@ -550,8 +660,136 @@ hangul_keyboard_combine(const HangulKeyboard* keyboard,
 	return 0;
 
     HangulCombination* combination = keyboard->combination[id];
+
+    if (hangul_keyboard_get_flag(keyboard, HANGUL_KEYBOARD_FLAG_LOOSE_ORDER)) {
+	/* 입력순서를 따지지 않을 때(모아치기), 작은 값을 앞에 두어 조합표를
+	 * 순서에 상관없이 찾는다. 조합표는 작은 자소를 first 로 저장한다.
+	 * (3beol/master hangul_keyboard_combine 동작 그대로) */
+	if (first > second) {
+	    ucschar temp = first;
+	    first = second;
+	    second = temp;
+	}
+    }
+
     ucschar res = hangul_combination_combine(combination, first, second);
     return res;
+}
+
+/* === 3beol port: 자판 부가 정보 접근자 === */
+
+ucschar
+hangul_keyboard_get_replace_it(const HangulKeyboard* keyboard)
+{
+    if (keyboard == NULL)
+	return 0;
+    return keyboard->replace_it;
+}
+
+char*
+hangul_keyboard_get_addon_key(const HangulKeyboard* keyboard, unsigned int index)
+{
+    if (keyboard == NULL)
+	return NULL;
+    if (index >= countof(keyboard->addon_key))
+	return NULL;
+    return keyboard->addon_key[index];
+}
+
+ucschar*
+hangul_keyboard_get_addon_value(const HangulKeyboard* keyboard, unsigned int index)
+{
+    if (keyboard == NULL)
+	return NULL;
+    if (index >= countof(keyboard->addon_value))
+	return NULL;
+    return keyboard->addon_value[index];
+}
+
+ucschar
+(*hangul_keyboard_get_addon_func(const HangulKeyboard* keyboard, unsigned int index))(int, int, int)
+{
+    if (keyboard == NULL)
+	return NULL;
+    if (index >= countof(keyboard->addon_func))
+	return NULL;
+    return keyboard->addon_func[index];
+}
+
+bool
+hangul_keyboard_get_flag(const HangulKeyboard* keyboard, unsigned int option)
+{
+    if (keyboard == NULL)
+	return false;
+
+    switch (option) {
+    case HANGUL_KEYBOARD_FLAG_EXTENDED:
+    case HANGUL_KEYBOARD_FLAG_GALMADEULI:
+    case HANGUL_KEYBOARD_FLAG_LOOSE_ORDER:
+    case HANGUL_KEYBOARD_FLAG_RIGHT_OU:
+    case HANGUL_KEYBOARD_FLAG_NO_ADDED_GGEUT:
+	return keyboard->flag[option];
+    }
+
+    return false;
+}
+
+bool
+hangul_keyboard_is_right_oua(const HangulKeyboard* keyboard, int ascii, ucschar ch, int index)
+{
+    if (keyboard == NULL)
+	return false;
+    if (index < 0 || index >= countof(keyboard->addon_key))
+	return false;
+    if (keyboard->addon_key[index] == NULL)
+	return false;
+    if (keyboard->addon_value[index] == NULL)
+	return false;
+
+    int i;
+    for (i = 0; *(keyboard->addon_key[index] + i) != 0x00; i++) {
+	if (ascii == *(keyboard->addon_key[index] + i)) {
+	    for (i = 0; *(keyboard->addon_value[index] + i) != 0x0000; i++) {
+		if (ch == *(keyboard->addon_value[index] + i)) {
+		    return true;
+		}
+	    }
+	}
+    }
+    return false;
+}
+
+int
+hangul_keyboard_is_extension_key(const HangulKeyboard* keyboard, int ascii, int index)
+{
+    if (keyboard == NULL)
+	return 0;
+    if (index < 0 || index >= countof(keyboard->addon_key))
+	return 0;
+    if (keyboard->addon_key[index] == NULL)
+	return 0;
+
+    /* addon_key[0] 은 "배열 종류"를 나타내는 표지글자이므로 i=1 에서 시작한다.
+     *   '1' : 기호 글쇠마다 다른 배열을 쓴다     (반환값 i+10)
+     *   '2' : 기호 배열 진입에 준비글쇠가 필요하다 (반환값 i+20)
+     *   '6' : 옛글 배열                            (반환값 i)
+     */
+    int i;
+    for (i = 1; *(keyboard->addon_key[index] + i) != 0x00; i++) {
+	if (ascii == *(keyboard->addon_key[index] + i)) {
+	    if (*(keyboard->addon_key[index] + 0) == '1') {
+		i += 10;
+	    } else if (*(keyboard->addon_key[index] + 0) == '2') {
+		i += 20;
+	    } else if (*(keyboard->addon_key[index] + 0) == '6') {
+		return i;
+	    } else {
+	    }
+	    return i;
+	}
+    }
+
+    return 0;
 }
 
 #if ENABLE_EXTERNAL_KEYBOARDS
@@ -1183,6 +1421,32 @@ hangul_keyboard_list_get_keyboard(const char* id)
     /* 등록된 자판 중에 없으면 builtin 자판을 찾아본다. */
     keyboard = hangul_builtin_keyboard_list_get_keyboard(id);
     return keyboard;
+}
+
+/**
+ * @ingroup hangulkeyboards
+ * @brief setup GUI가 기본으로 보여줄 자판 id 개수를 구하는 함수 (3beol)
+ *
+ * ibus-setup-hangul 의 layoutdialog.py 가 ctypes 로 호출한다.
+ * @ref hangul_init_keyboard_ids 배열에서 끝의 NULL 을 뺀 항목 수를 돌려준다.
+ */
+unsigned int
+libhangul_get_init_keyboard_ids_length (void)
+{
+    return INIT_IDS_LENGTH - 1;
+}
+
+/**
+ * @ingroup hangulkeyboards
+ * @brief setup GUI가 기본으로 보여줄 자판 id 배열을 구하는 함수 (3beol)
+ *
+ * NULL 로 끝나는 char* 배열을 돌려준다. 이 배열과 안의 문자열은 libhangul
+ * 내부의 정적 데이터이므로 free 해서는 안 된다.
+ */
+char**
+libhangul_get_init_keyboard_ids (void)
+{
+    return (char **)hangul_init_keyboard_ids;
 }
 
 static bool

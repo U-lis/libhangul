@@ -40,4 +40,25 @@ int hangul_keyboard_list_fini();
 
 const HangulKeyboard* hangul_keyboard_list_get_keyboard(const char* id);
 
+
+/* 3beol port */
+
+/* 3beol ctype: 확장 기호 배열 함수 */
+ucschar hangul_ascii_to_symbol_semoe(int ascii, int step, int dummy);
+
+/* 3beol keyboard: 자판 부가 정보 접근자 */
+ucschar  hangul_keyboard_get_replace_it(const HangulKeyboard* keyboard);
+char*    hangul_keyboard_get_addon_key(const HangulKeyboard* keyboard,
+		    unsigned int index);
+ucschar* hangul_keyboard_get_addon_value(const HangulKeyboard* keyboard,
+		    unsigned int index);
+ucschar (*hangul_keyboard_get_addon_func(const HangulKeyboard* keyboard,
+		    unsigned int index))(int, int, int);
+bool     hangul_keyboard_get_flag(const HangulKeyboard* keyboard,
+		    unsigned int option);
+bool     hangul_keyboard_is_right_oua(const HangulKeyboard* keyboard,
+		    int ascii, ucschar ch, int index);
+int      hangul_keyboard_is_extension_key(const HangulKeyboard* keyboard,
+		    int ascii, int index);
+
 #endif /* libhangul_hangulinternals_h */

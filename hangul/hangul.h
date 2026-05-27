@@ -93,6 +93,44 @@ enum {
     HANGUL_IC_OPTION_AUTO_REORDER,
     HANGUL_IC_OPTION_COMBI_ON_DOUBLE_STROKE,
     HANGUL_IC_OPTION_NON_CHOSEONG_COMBI,
+    /* 3beol: 세벌식 갈마들이/확장 배열 옵션 */
+    HANGUL_IC_OPTION_EXTENDED_LAYOUT,
+    HANGUL_IC_OPTION_EXTENDED_LAYOUT_INDEX,
+    HANGUL_IC_OPTION_EXTENDED_LAYOUT_PREVKey,
+    HANGUL_IC_OPTION_GALMADEULI_METHOD,
+    HANGUL_IC_OPTION_EXTENDED_LAYOUT_STEP,
+};
+
+/* 3beol: 자판 부가 정보 인덱스 */
+enum {/* [모음글쇠, 확장기호글쇠, 확장한글글쇠] */
+    HANGUL_KEYBOARD_KEY_MOEUM,
+    HANGUL_KEYBOARD_KEY_SYMBOL,
+    HANGUL_KEYBOARD_KEY_YETGEUL,
+};
+enum {/* [모음값, 확장기호값, 확장한글값, 확장단계기호값] */
+    HANGUL_KEYBOARD_VALUE_MOEUM,
+    HANGUL_KEYBOARD_VALUE_SYMBOL,
+    HANGUL_KEYBOARD_VALUE_YETGEUL,
+    HANGUL_KEYBOARD_VALUE_EXTENDED_STEP,
+};
+
+enum {/* [기호확장함수, 한글확장함수] */
+    HANGUL_FUNCTION_SYMBOL,
+    HANGUL_FUNCTION_YETHANGEUL,
+};
+
+enum {/* Combination // [기본조합, 추가조합, 갈마들이조합] */
+    HANGUL_COMBINATION_DEFAULT,
+    HANGUL_COMBINATION_ADDON,
+    HANGUL_COMBINATION_GALMADEULI,
+};
+
+enum {/* 자판 플래그 */
+    HANGUL_KEYBOARD_FLAG_EXTENDED,
+    HANGUL_KEYBOARD_FLAG_GALMADEULI,
+    HANGUL_KEYBOARD_FLAG_LOOSE_ORDER,
+    HANGUL_KEYBOARD_FLAG_RIGHT_OU,
+    HANGUL_KEYBOARD_FLAG_NO_ADDED_GGEUT,
 };
 
 /* library */
@@ -113,6 +151,15 @@ const char* hangul_keyboard_list_get_keyboard_name(unsigned index_);
 const HangulKeyboard* hangul_keyboard_list_get_keyboard(const char* id);
 const char* hangul_keyboard_list_register_keyboard(HangulKeyboard* keyboard);
 HangulKeyboard* hangul_keyboard_list_unregister_keyboard(const char* id);
+
+/* 3beol: setup GUI(ibus-setup-hangul layoutdialog.py)가 기본으로 보여줄
+ * 자판 id 목록을 구하는 함수. ctypes 로 호출된다.
+ *   libhangul_get_init_keyboard_ids()        -> char** (NULL 로 끝나는 배열)
+ *   libhangul_get_init_keyboard_ids_length() -> 위 배열의 유효 항목 개수 */
+char**
+libhangul_get_init_keyboard_ids (void);
+unsigned int
+libhangul_get_init_keyboard_ids_length (void);
 
 /* combination */
 HangulCombination* hangul_combination_new(void);
@@ -135,6 +182,10 @@ bool hangul_ic_is_transliteration(HangulInputContext *hic);
 
 bool hangul_ic_get_option(HangulInputContext *hic, int option);
 void hangul_ic_set_option(HangulInputContext *hic, int option, bool value);
+/* 3beol: 정수 옵션 및 자판 플래그 접근자 */
+int  hangul_ic_get_option_int(HangulInputContext *hic, int option);
+void hangul_ic_set_option_int(HangulInputContext *hic, int option, int value);
+unsigned int hangul_ic_get_keyboard_flag(HangulInputContext *hic);
 void hangul_ic_set_output_mode(HangulInputContext *hic, int mode);
 void hangul_ic_set_keyboard(HangulInputContext *hic,
 			    const HangulKeyboard *keyboard);
